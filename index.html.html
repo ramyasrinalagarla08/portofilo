@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Ramyasri Nalagarla — Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<style>
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+  :root {
+    --cream: #f7f3ee;
+    --warm-white: #fdfaf6;
+    --bark: #3b2f24;
+    --moss: #5a7050;
+    --clay: #b5714a;
+    --sand: #d9c9b0;
+    --light-sand: #ede4d7;
+    --text: #2e2419;
+    --muted: #8a7a6a;
+    --blue: #4a80b5;
+    --purple: #8a70a0;
+  }
+  html { scroll-behavior: smooth; }
+  body { font-family: 'DM Sans', sans-serif; background: var(--warm-white); color: var(--text); overflow-x: hidden; }
+
+  /* NAV */
+  nav { position: fixed; top: 0; width: 100%; z-index: 100; display: flex; justify-content: space-between; align-items: center; padding: 1.2rem 3rem; background: rgba(253,250,246,0.93); backdrop-filter: blur(14px); border-bottom: 1px solid var(--light-sand); }
+  .nav-logo { font-family: 'Playfair Display', serif; font-size: 1.2rem; color: var(--bark); letter-spacing: 0.04em; }
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a { text-decoration: none; color: var(--muted); font-size: 0.82rem; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; transition: color 0.2s; }
+  .nav-links a:hover { color: var(--clay); }
+
+  /* HERO */
+  .hero { min-height: 100vh; display: grid; grid-template-columns: 1fr 1fr; overflow: hidden; }
+  .hero-left { background: var(--cream); display: flex; flex-direction: column; justify-content: center; padding: 8rem 4rem 4rem 6rem; position: relative; }
+  .hero-left::after { content: ''; position: absolute; right: 0; top: 0; bottom: 0; width: 1px; background: var(--sand); }
+  .hero-tag { font-size: 0.72rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--moss); font-weight: 500; margin-bottom: 1.2rem; display: flex; align-items: center; gap: 0.6rem; }
+  .hero-tag::before { content: ''; display: inline-block; width: 28px; height: 1px; background: var(--moss); }
+  .hero-name { font-family: 'Playfair Display', serif; font-size: clamp(2.8rem, 5vw, 4.4rem); line-height: 1.08; color: var(--bark); margin-bottom: 0.5rem; }
+  .hero-name em { color: var(--clay); font-style: italic; }
+  .hero-role { font-size: 0.95rem; color: var(--muted); font-weight: 300; margin-bottom: 1.8rem; letter-spacing: 0.03em; }
+  .hero-bio { font-size: 0.95rem; line-height: 1.8; color: #5a4a3a; max-width: 380px; margin-bottom: 2.5rem; }
+  .hero-cta { display: flex; gap: 1rem; flex-wrap: wrap; }
+  .btn { padding: 0.72rem 1.9rem; border-radius: 2px; font-size: 0.78rem; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; text-decoration: none; transition: all 0.25s; cursor: pointer; border: none; font-family: 'DM Sans', sans-serif; }
+  .btn-primary { background: var(--bark); color: var(--cream); }
+  .btn-primary:hover { background: var(--clay); }
+  .btn-outline { background: transparent; color: var(--bark); border: 1px solid var(--bark); }
+  .btn-outline:hover { background: var(--bark); color: var(--cream); }
+
+  .hero-right { background: var(--light-sand); display: flex; align-items: center; justify-content: center; position: relative; overflow: hidden; }
+  .hero-illustration { position: relative; width: 340px; height: 440px; }
+  .hero-circle { position: absolute; border-radius: 50%; }
+  .hc1 { width: 290px; height: 290px; background: linear-gradient(135deg, var(--sand), var(--clay)); opacity: 0.32; top: 40px; left: 20px; animation: floatA 6s ease-in-out infinite; }
+  .hc2 { width: 190px; height: 190px; background: var(--moss); opacity: 0.16; bottom: 30px; right: 20px; animation: floatB 7.5s ease-in-out infinite; }
+  .hc3 { width: 100px; height: 100px; background: var(--clay); opacity: 0.12; top: 20px; right: 40px; animation: floatA 9s ease-in-out infinite reverse; }
+  .hero-avatar { position: absolute; width: 210px; height: 210px; border-radius: 50%; background: linear-gradient(160deg, var(--sand), var(--clay)); top: 50%; left: 50%; transform: translate(-50%,-50%); display: flex; align-items: center; justify-content: center; font-family: 'Playfair Display', serif; font-size: 4rem; color: var(--warm-white); font-weight: 600; box-shadow: 0 20px 56px rgba(59,47,36,0.2); z-index: 2; }
+  .hero-location { position: absolute; bottom: 28px; left: 50%; transform: translateX(-50%); font-size: 0.65rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--muted); white-space: nowrap; }
+  @keyframes floatA { 0%,100% { transform: translateY(0) rotate(0deg); } 50% { transform: translateY(-16px) rotate(4deg); } }
+  @keyframes floatB { 0%,100% { transform: translateY(0); } 50% { transform: translateY(14px); } }
+
+  /* SECTIONS */
+  section { padding: 6rem; }
+  .section-label { font-size: 0.7rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--clay); font-weight: 500; margin-bottom: 0.6rem; }
+  .section-title { font-family: 'Playfair Display', serif; font-size: clamp(1.8rem, 3vw, 2.6rem); color: var(--bark); margin-bottom: 3rem; line-height: 1.2; }
+
+  /* ABOUT */
+  #about { background: var(--cream); }
+  .about-grid { display: grid; grid-template-columns: 1.3fr 1fr; gap: 5rem; align-items: start; }
+  .about-text p { font-size: 0.98rem; line-height: 1.88; color: #5a4a3a; margin-bottom: 1.2rem; }
+  .about-stats { display: flex; flex-direction: column; gap: 1.5rem; }
+  .stat-item { padding: 1.4rem 1.8rem; background: var(--warm-white); border-left: 3px solid var(--clay); border-radius: 0 4px 4px 0; }
+  .stat-num { font-family: 'Playfair Display', serif; font-size: 2.1rem; color: var(--bark); font-weight: 600; }
+  .stat-label { font-size: 0.76rem; color: var(--muted); letter-spacing: 0.07em; text-transform: uppercase; margin-top: 0.2rem; }
+
+  /* SKILLS */
+  #skills { background: var(--warm-white); }
+  .skills-categories { display: flex; flex-direction: column; gap: 3rem; }
+  .skills-category-title { font-family: 'Playfair Display', serif; font-size: 1.1rem; color: var(--bark); margin-bottom: 1.2rem; padding-bottom: 0.6rem; border-bottom: 1px solid var(--light-sand); display: flex; align-items: center; gap: 0.7rem; }
+  .skills-category-title .cat-badge { font-family: 'DM Sans', sans-serif; font-size: 0.66rem; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; padding: 0.22rem 0.65rem; border-radius: 20px; }
+  .badge-web { color: var(--moss); background: #e8f0e4; }
+  .badge-data { color: var(--blue); background: #e4eef7; }
+  .badge-core { color: var(--clay); background: #f5ede6; }
+  .badge-soft { color: var(--purple); background: #f0ecf5; }
+
+  .skills-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 1.1rem; }
+  .skill-card { padding: 1.5rem 1.6rem; background: var(--cream); border: 1px solid var(--light-sand); border-radius: 4px; transition: all 0.28s; position: relative; overflow: hidden; }
+  .skill-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px; transform: scaleX(0); transition: transform 0.3s; transform-origin: left; }
+  .skill-card.web::before  { background: var(--moss); }
+  .skill-card.data::before { background: var(--blue); }
+  .skill-card.core::before { background: var(--clay); }
+  .skill-card.soft::before { background: var(--purple); }
+  .skill-card:hover { transform: translateY(-5px); box-shadow: 0 14px 36px rgba(59,47,36,0.11); }
+  .skill-card:hover::before { transform: scaleX(1); }
+  .skill-icon { font-size: 1.65rem; margin-bottom: 0.65rem; }
+  .skill-name { font-weight: 500; font-size: 0.9rem; color: var(--bark); margin-bottom: 0.2rem; }
+  .skill-level { font-size: 0.7rem; color: var(--muted); letter-spacing: 0.04em; }
+  .skill-bar { margin-top: 0.8rem; height: 3px; background: var(--light-sand); border-radius: 2px; overflow: hidden; }
+  .skill-fill { height: 100%; border-radius: 2px; width: 0%; transition: width 1.3s cubic-bezier(0.4,0,0.2,1); }
+  .skill-card.web  .skill-fill { background: linear-gradient(90deg, var(--moss), #8ab07a); }
+  .skill-card.data .skill-fill { background: linear-gradient(90deg, var(--blue), #7aaed5); }
+  .skill-card.core .skill-fill { background: linear-gradient(90deg, var(--clay), #d4956e); }
+  .skill-card.soft .skill-fill { background: linear-gradient(90deg, var(--purple), #b09ac0); }
+
+  /* EXPERIENCE */
+  #experience { background: var(--cream); }
+  .timeline { position: relative; }
+  .timeline::before { content: ''; position: absolute; left: 10px; top: 0; bottom: 0; width: 1px; background: var(--sand); }
+  .timeline-item { padding-left: 3rem; margin-bottom: 3rem; position: relative; }
+  .timeline-dot { position: absolute; left: 4px; top: 6px; width: 13px; height: 13px; border-radius: 50%; background: var(--clay); border: 2px solid var(--cream); box-shadow: 0 0 0 2px var(--clay); }
+  .timeline-meta { font-size: 0.72rem; color: var(--moss); letter-spacing: 0.1em; text-transform: uppercase; font-weight: 500; margin-bottom: 0.4rem; }
+  .timeline-title { font-family: 'Playfair Display', serif; font-size: 1.25rem; color: var(--bark); margin-bottom: 0.2rem; }
+  .timeline-org { font-size: 0.87rem; color: var(--muted); margin-bottom: 0.8rem; }
+  .timeline-desc { font-size: 0.92rem; line-height: 1.75; color: #6a5a4a; max-width: 540px; }
+
+  /* EDUCATION */
+  #education { background: var(--warm-white); }
+  .edu-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)); gap: 1.5rem; }
+  .edu-card { padding: 2rem; border: 1px solid var(--light-sand); border-radius: 4px; background: var(--cream); transition: all 0.25s; }
+  .edu-card:hover { box-shadow: 0 10px 32px rgba(59,47,36,0.1); transform: translateY(-3px); }
+  .edu-year { font-size: 0.7rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--clay); font-weight: 500; margin-bottom: 0.7rem; }
+  .edu-degree { font-family: 'Playfair Display', serif; font-size: 1.08rem; color: var(--bark); margin-bottom: 0.4rem; line-height: 1.35; }
+  .edu-school { font-size: 0.84rem; color: var(--muted); line-height: 1.5; }
+
+  /* CONTACT */
+  #contact { background: var(--bark); color: var(--cream); text-align: center; padding: 7rem 6rem; }
+  #contact .section-label { color: var(--clay); }
+  #contact .section-title { color: var(--cream); margin-bottom: 1rem; }
+  .contact-sub { font-size: 0.98rem; color: var(--sand); max-width: 460px; margin: 0 auto 3rem; line-height: 1.75; }
+  .contact-links { display: flex; justify-content: center; gap: 1.2rem; flex-wrap: wrap; margin-bottom: 3.5rem; }
+  .contact-link { display: flex; align-items: center; gap: 0.5rem; padding: 0.78rem 1.8rem; border: 1px solid rgba(255,255,255,0.18); border-radius: 2px; color: var(--cream); text-decoration: none; font-size: 0.83rem; letter-spacing: 0.06em; transition: all 0.25s; }
+  .contact-link:hover { background: var(--clay); border-color: var(--clay); }
+  .footer-note { font-size: 0.73rem; color: var(--muted); letter-spacing: 0.06em; }
+
+  /* REVEAL ANIMATION */
+  .reveal { opacity: 0; transform: translateY(22px); transition: opacity 0.65s ease, transform 0.65s ease; }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+
+  @media (max-width: 960px) {
+    nav { padding: 1rem 1.5rem; }
+    .hero { grid-template-columns: 1fr; }
+    .hero-left { padding: 7rem 2rem 3rem; }
+    .hero-right { min-height: 300px; }
+    section { padding: 4rem 1.8rem; }
+    .about-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+    #contact { padding: 4.5rem 2rem; }
+  }
+  @media (max-width: 560px) {
+    .nav-links { display: none; }
+    .skills-grid { grid-template-columns: 1fr 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">Ramyasri N.</div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#education">Education</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-left">
+    <p class="hero-tag">CS Engineering Student &amp; Open Source Contributor</p>
+    <h1 class="hero-name">Ramyasri<br/><em>Nalagarla</em></h1>
+    <p class="hero-role">Web Developer · Data Enthusiast · Open Source</p>
+    <p class="hero-bio">Passionate about building real-world solutions through technology. I enjoy web development, data analytics, and open-source collaboration.</p>
+    <div class="hero-cta">
+      <a href="#contact" class="btn btn-primary">Get in Touch</a>
+      <a href="#skills" class="btn btn-outline">View Skills</a>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="hero-illustration">
+      <div class="hero-circle hc1"></div>
+      <div class="hero-circle hc2"></div>
+      <div class="hero-circle hc3"></div>
+      <div class="hero-avatar">RN</div>
+    </div>
+    <p class="hero-location">📍 Nellore, Andhra Pradesh, India</p>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section id="about">
+  <p class="section-label">Who I Am</p>
+  <h2 class="section-title">A little about me</h2>
+  <div class="about-grid">
+    <div class="about-text">
+      <p>I'm a Computer Science Engineering student at Annamacharya Institute of Technology &amp; Sciences, Tirupati — passionate about solving real-world problems through code.</p>
+      <p>My interests span web development and data analytics. I build interactive frontends with HTML, CSS &amp; JavaScript, write Java for core logic, and use Pandas, Power BI &amp; Matplotlib to transform data into insights.</p>
+      <p>I'm actively involved in the open-source community, contributing to impactful projects and building skills that go well beyond the classroom.</p>
+    </div>
+    <div class="about-stats">
+      <div class="stat-item reveal"><div class="stat-num">2+</div><div class="stat-label">Years of Learning</div></div>
+      <div class="stat-item reveal"><div class="stat-num">2</div><div class="stat-label">Open Source Programs</div></div>
+      <div class="stat-item reveal"><div class="stat-num">12</div><div class="stat-label">Skills &amp; Technologies</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <p class="section-label">What I Know</p>
+  <h2 class="section-title">Skills &amp; Technologies</h2>
+  <div class="skills-categories">
+
+    <!-- Web Development -->
+    <div>
+      <div class="skills-category-title">
+        Web Development <span class="cat-badge badge-web">Frontend</span>
+      </div>
+      <div class="skills-grid">
+        <div class="skill-card web reveal">
+          <div class="skill-icon">🌐</div>
+          <div class="skill-name">HTML</div>
+          <div class="skill-level">Proficient</div>
+          <div class="skill-bar"><div class="skill-fill" data-w="82"></div></div>
+        </div>
+        <div class="skill-card web reveal">
+          <div class="skill-icon">🎨</div>
+          <div class="skill-name">CSS</div>
+          <div class="skill-level">Proficient</div>
+          <div class="skill-bar"><div class="skill-fill" data-w="78"></div></div>
+        </div>
+        <div class="skill-card web reveal">
+          <div class="skill-icon">⚡</div>
+          <div class="skill-name">JavaScript</div>
+          <div class="skill-level">Learning</div>
+          <div class="skill-bar"><div class="skill-fill" data-w="65"></div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Data & Analytics -->
+    <div>
+      <div class="skills-category-title">
+        Data &amp; Analytics <span class="cat-badge badge-data">Tools</span>
+      </div>
+      <div class="skills-grid">
+        <div class="skill-card data reveal">
+          <div class="skill-icon">🐼</div>
+          <div class="skill-name">Pandas</div>
+          <div class="skill-level">Data Manipulation</div>
+          <div class="skill-bar"><div class="skill-fill" data-w="74"></div></div>
+        </div>
+        <div class="skill-card data reveal">
+          <div class="skill-icon">📊</div>
+          <div class="skill-name">Microsoft Power BI</div>
+          <div class="skill-level">Data Visualization</div>
+          <div class="skill-bar"><div class="skill-fill" data-w="70"></div></div>
+        </div>
+        <div class="skill-card data reveal">
+          <div class="skill-icon">📈</div>
+          <div class="skill-name">Matplotlib</div>
+          <div class="skill-level">Data Plotting</div>
+          <div class="skill-bar"><div class="skill-fill" data-w="72"></div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Core Programming -->
+    <div>
+      <div class="skills-category-title">
+        Core Programming <span class="cat-badge badge-core">Languages</span>
+      </div>
+      <div class="skills-grid">
+        <div class="skill-card core reveal">
+          <div class="skill-icon">☕</div>
+          <div class="skill-name">Java</div>
+          <div class="skill-level">Learning</div>
+          <div class="skill-bar"><div class="skill-fill" data-w="62"></div></div>
+        </div>
+        <div class="skill-card core reveal">
+          <div class="skill-icon">⚙️</div>
+          <div class="skill-name">C Programming</div>
+          <div class="skill-level">Proficient</div>
+          <div class="skill-bar"><div class="skill-fill" data-w="78"></div></div>
+        </div>
+        <div class="skill-card core reveal">
+          <div class="skill-icon">🔓</div>
+          <div class="skill-name">Open Source</div>
+          <div class="skill-level">Active Contributor</div>
+          <div class="skill-bar"><div class="skill-fill" data-w="72"></div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Soft Skills -->
+    <div>
+      <div class="skills-category-title">
+        Soft Skills <span class="cat-badge badge-soft">Professional</span>
+      </div>
+      <div class="skills-grid">
+        <div class="skill-card soft reveal">
+          <div class="skill-icon">🧩</div>
+          <div class="skill-name">Problem Solving</div>
+          <div class="skill-level">Continuously Improving</div>
+          <div class="skill-bar"><div class="skill-fill" data-w="75"></div></div>
+        </div>
+        <div class="skill-card soft reveal">
+          <div class="skill-icon">🤝</div>
+          <div class="skill-name">Collaboration</div>
+          <div class="skill-level">Team Player</div>
+          <div class="skill-bar"><div class="skill-fill" data-w="88"></div></div>
+        </div>
+        <div class="skill-card soft reveal">
+          <div class="skill-icon">🚀</div>
+          <div class="skill-name">Fast Learning</div>
+          <div class="skill-level">Self-Driven</div>
+          <div class="skill-bar"><div class="skill-fill" data-w="85"></div></div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <p class="section-label">What I've Done</p>
+  <h2 class="section-title">Experience</h2>
+  <div class="timeline">
+    <div class="timeline-item reveal">
+      <div class="timeline-dot"></div>
+      <div class="timeline-meta">April 2026 – Present</div>
+      <div class="timeline-title">Open Source Contributor</div>
+      <div class="timeline-org">Nexus Spring of Code</div>
+      <div class="timeline-desc">Contributing to open-source projects as part of the Nexus Spring of Code program, collaborating with developers globally to build and improve real-world software solutions.</div>
+    </div>
+    <div class="timeline-item reveal">
+      <div class="timeline-dot"></div>
+      <div class="timeline-meta">2025</div>
+      <div class="timeline-title">Open Source Contributor</div>
+      <div class="timeline-org">Social Summer Of Code</div>
+      <div class="timeline-desc">Participated in Social Summer Of Code, contributing to community-driven open-source initiatives and strengthening coding, collaboration, and version-control skills.</div>
+    </div>
+  </div>
+</section>
+
+<!-- EDUCATION -->
+<section id="education">
+  <p class="section-label">My Background</p>
+  <h2 class="section-title">Education</h2>
+  <div class="edu-grid">
+    <div class="edu-card reveal">
+      <div class="edu-year">Jan 2024 – May 2028</div>
+      <div class="edu-degree">B.Tech — Computer Science Engineering</div>
+      <div class="edu-school">Annamacharya Institute of Technology &amp; Sciences (Autonomous), Tirupati</div>
+    </div>
+    <div class="edu-card reveal">
+      <div class="edu-year">June 2022 – March 2024</div>
+      <div class="edu-degree">Intermediate (MPC)</div>
+      <div class="edu-school">Narayana Junior College, India</div>
+    </div>
+    <div class="edu-card reveal">
+      <div class="edu-year">June 2021 – May 2022</div>
+      <div class="edu-degree">SSC (Class X)</div>
+      <div class="edu-school">A P Model School</div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <p class="section-label">Let's Connect</p>
+  <h2 class="section-title">Get in Touch</h2>
+  <p class="contact-sub">I'm open to opportunities, collaborations, or just a friendly conversation about tech, data, or open source!</p>
+  <div class="contact-links">
+    <a href="mailto:ramyasrinalagarla447@gmail.com" class="contact-link">✉️&nbsp; ramyasrinalagarla447@gmail.com</a>
+    <a href="https://www.linkedin.com/in/ramyasrinalagarla-32605a391" target="_blank" class="contact-link">🔗&nbsp; LinkedIn Profile</a>
+  </div>
+  <p class="footer-note">© 2026 Ramyasri Nalagarla &nbsp;·&nbsp; Nellore, Andhra Pradesh, India</p>
+</section>
+
+<script>
+  // Scroll reveal
+  const ro = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => entry.target.classList.add('visible'), i * 80);
+        ro.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.reveal').forEach(el => ro.observe(el));
+
+  // Skill bar animation
+  const so = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.querySelectorAll('.skill-fill[data-w]').forEach((f, i) => {
+          setTimeout(() => { f.style.width = f.getAttribute('data-w') + '%'; }, i * 80);
+        });
+        so.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.15 });
+  document.querySelectorAll('#skills').forEach(s => so.observe(s));
+</script>
+</body>
+</html>
